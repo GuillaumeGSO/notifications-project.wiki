@@ -8,4 +8,4 @@ Day 1 :
 * 2h : make nodeJS, vscode and postman work on my old Win7 computer !
 
 Day 2 :
-* Duration 1h : starting documentation
+* Duration 2h : starting conception / documentation
