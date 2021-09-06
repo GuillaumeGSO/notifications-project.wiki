@@ -73,3 +73,5 @@ Example :
 * ...
 * subscribed_notification_types : NotificationTypeEnum [ ]
 
+Suggested improvment : changing NotificationTypeEnum by a NotificationType that has a list of Channels (UI, Email, Whatapps etc...)
+So the relationship between NotificationType and channel wouldn't be programmatic (parametrized in the DB instead)
