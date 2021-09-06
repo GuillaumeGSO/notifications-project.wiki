@@ -34,7 +34,7 @@ NOTE : try to call the database efficiently :
 ### INotificationService
 This service implements a strategy pattern to address the right channel according to the notification type
 
-####interface INotificationSender : method send(notification_type)
+#### interface INotificationSender : method send(notification_type)
 
 UINotificationSender implements INotificationSender : send method implements the necessary code to add UINotification to the database is the recipient is subscribed to the "UI channel"
 
