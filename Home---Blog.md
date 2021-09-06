@@ -9,3 +9,7 @@ Day 1 : on my personal computer
 
 Day 2 : personal computer not available, no code today !
 * Duration 2h : starting conception / documentation
+
+Day 3 : docker desktop default install not running on my PC
+ * Duration 1h : gathering some informations about docker and mongo image
+ * Duration 2h : creation of many services as specified, everything mock for now. Todo : mock the service that is called during the post request.
