@@ -34,19 +34,42 @@ NOTE : try to call the database efficiently :
 ### INotificationService
 This service implements a strategy pattern to address the right channel according to the notification type
 
-#### interface INotificationSender : method send(notification_type)
+#### interface INotificationSender
+method send(notification_type) (how about adding recipient in the parameters ?)
 
 UINotificationSender implements INotificationSender : send method implements the necessary code to add UINotification to the database is the recipient is subscribed to the "UI channel"
 
 EmailNotificationSender implements INotificationSender : send method implements a mocked-up email sending (console.log) if the recipient is subscribed to the "email channel"
 
-#### **SenderClass** has a constructor that inject a INotificationSender as the "sender"
+#### **SenderClass** 
+has a constructor that inject a INotificationSender as the "sender"
 the send method simply call this.sender.send()
 
-#### the NotificationService implementation call the senderClass and pass the right sender according to the context
+#### NotificationService 
+implementation that call the senderClass and pass the right sender according to the context
+
 Example : 
 `case UINotification:
        sender = new SenderClass(new UINotificationSender)
        sender.send()
 `
+
+### Models
+**Company**
+
+* companyName: String
+* ...
+* [blahblah]
+* ...
+* users: Users [ ]
+* subscribed_notification_types : NotificationTypeEnum [ ]
+
+
+**Users**
+
+* firstName: String
+* ...
+* [blahblah]
+* ...
+* subscribed_notification_types : NotificationTypeEnum [ ]
 
