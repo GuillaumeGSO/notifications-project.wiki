@@ -22,9 +22,9 @@ parameter : user-id:string
 call the IDaoService.getUINotification(user-id) and returns a list of type UI-Notification
 
 ### IDAOService
-**find_all_notification_type()** : returns string[]
-**get_company_by_id(company_id)** : returns a company object (Interface or ORM or DTO or Schema ?)
-**get_user_by_id(user_id)** : returns a user object
+* **find_all_notification_type()** : returns string[]
+* **get_company_by_id(company_id)** : returns a company object (Interface or ORM or DTO or Schema ?)
+* **get_user_by_id(user_id)** : returns a user object
 
 NOTE : try to call the database efficiently : 
 * use cache ? (maybe not necessary with MongoDB ?)
@@ -37,9 +37,9 @@ This service implements a strategy pattern to address the right channel accordin
 #### interface INotificationSender
 method send(notification_type) (may need to add recipient in the parameter)
 
-UINotificationSender implements INotificationSender : send method implements the necessary code to add UINotification to the database is the recipient is subscribed to the "UI channel"
+* **UINotificationSender** implements INotificationSender : send method implements the necessary code to add UINotification to the database is the recipient is subscribed to the "UI channel"
 
-EmailNotificationSender implements INotificationSender : send method implements a mocked-up email sending (console.log) if the recipient is subscribed to the "email channel"
+* **EmailNotificationSender** implements INotificationSender : send method implements a mocked-up email sending (console.log) if the recipient is subscribed to the "email channel"
 
 #### **SenderClass** 
 has a constructor that inject a INotificationSender as the "sender"
