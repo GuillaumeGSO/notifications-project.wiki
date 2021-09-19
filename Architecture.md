@@ -95,45 +95,39 @@ This contains all the processors that can be instanciated by the NotificationSer
 * **PayReadyEventProcessor**: instanciate and run the Email Strategy for all users that are subscribed to the email channel or those who belong to a company that subscribed email channel
 * **EndOfYearEventProcessor**: instanciate and run the UI Notification Strategy with the same user conditions
 * **BirthdayEventProcessor**: instanciate and run both Email and UI Notification Strategy with the same user conditions
-
+* New notification type can be handled with new EventProcessor
 
 ***
 
-### INotificationService
-This service implements a strategy pattern to address the right channel according to the notification type
+### INotificationStrategy (interface)
+This interface allows to differentiate different channels for sending notifications.
+* property : Content (interface)
+* method : send(company: Company, user: User, type: string): string
 
-#### interface INotificationSender
-method send(notification_type) (may need to add recipient in the parameter)
+* **UINotificationStrategy** : the send method implements the necessary code to add UINotification to the database calling the notification-data service and generate the notification Content
 
-* **UINotificationSender** implements INotificationSender : send method implements the necessary code to add UINotification to the database is the recipient is subscribed to the "UI channel"
+* **EmailNotificationStrategy** : the send method implements a mocked-up email sending (console.log) and generate the EmailContent
 
-* **EmailNotificationSender** implements INotificationSender : send method implements a mocked-up email sending (console.log) if the recipient is subscribed to the "email channel"
-
-#### **SenderClass** 
-has a constructor that inject a INotificationSender as the "sender"
-the send method simply call this.sender.send()
-
-
-
+* New channel handling (WhatsApp, sms, ...) can be implemented in new strategies
 
 ### Models
-**Company**
-
-* companyName: String
-* ...
-* [blahblah]
-* ...
-* users: Users [ ]
-* subscribed_notification_types : NotificationTypeEnum [ ]
+**Company** (defined in company-data.interface)
+* companyId: string
+* companyName: string
+* users: Users []
+* subscribedChannels: ChannelEnum[]
 
 
 **Users**
-
-* firstName: String
-* ...
-* [blahblah]
-* ...
-* subscribed_notification_types : NotificationTypeEnum [ ]
+* userId : string
+* firstName: string
+* lastName: string
+* email: string
+* subscribedChannels: ChannelEnum[]
 
 ### How to add new NotificationType and/or Channels
 
+* Add new EventProcessor class (new type of notification)
+* Update the ChannelEnum interface for new Channels
+* Add new NotificationStrategy (new channel type)
+* Associate both in a new case within the NotificationService.send_notification method
