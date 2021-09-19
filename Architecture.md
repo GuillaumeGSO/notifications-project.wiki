@@ -6,7 +6,7 @@ It has 3 main modules:
 * **notification-data** module take care of the MongoDB connection (for now, it uses a MongoDB Atlas) but can be easyly replace by a local instance hosted in a docker container.
 * **notifications** : the main module that contains controllers and services
 
-**company-data** and **notification-data** are both used by the service layer of the **notification** module
+**company-data** and **notification-data** are both used by the service layer of the **notifications** module
 
 
 ## Controller
