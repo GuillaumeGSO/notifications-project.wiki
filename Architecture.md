@@ -8,7 +8,6 @@ It has 3 main modules:
 
 **company-data** and **notification-data** are both used by the service layer of the **notifications** module
 
-
 ## Controller
 The controller only calls the notification module's service layer (NotificationService)
 
@@ -72,7 +71,7 @@ The validation process is set in main.ts using a ValidationPipe as global pipe.
 ]
 ```
 
-### NotificationService
+## NotificationService
 This service must be the only one usedby the controller. It controls the logic of the services
 
 * Constructor (dependencies)
@@ -90,7 +89,9 @@ This service must be the only one usedby the controller. It controls the logic o
 
 1. Retrieve a list of notifications from MongoDB for the userId
 
-### EventProcessor service
+***
+
+## EventProcessor service
 This contains all the processors that can be instanciated by the NotificationService according to notification type.
 * **PayReadyEventProcessor**: instanciate and run the Email Strategy for all users that are subscribed to the email channel or those who belong to a company that subscribed email channel
 * **EndOfYearEventProcessor**: instanciate and run the UI Notification Strategy with the same user conditions
@@ -99,7 +100,7 @@ This contains all the processors that can be instanciated by the NotificationSer
 
 ***
 
-### INotificationStrategy (interface)
+## INotificationStrategy (interface)
 This interface allows to differentiate different channels for sending notifications.
 * property : Content (interface)
 * method : send(company: Company, user: User, type: string): string
@@ -110,7 +111,7 @@ This interface allows to differentiate different channels for sending notificati
 
 * New channel handling (WhatsApp, sms, ...) can be implemented in new strategies
 
-### Models
+## Models
 **Company** (defined in company-data.interface)
 * companyId: string
 * companyName: string
@@ -125,7 +126,7 @@ This interface allows to differentiate different channels for sending notificati
 * email: string
 * subscribedChannels: ChannelEnum[]
 
-### How to add new NotificationType and/or Channels
+## How to add new NotificationType and/or Channels
 
 * Add new EventProcessor class (new type of notification)
 * Update the ChannelEnum interface for new Channels
