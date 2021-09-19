@@ -13,7 +13,7 @@ It has 3 main modules:
 The controller only calls the notification module's service layer (NotificationService)
 
 **POST send-notification usage**
-payload exemple : 
+* Payload exemple : 
 ```
 { 
    companyId : "123", 
@@ -21,14 +21,14 @@ payload exemple :
    notificationType : "leave-balance-reminder"
 }
 ```
-normal response example : 
+* Normal response example : 
 ```
 [
     "New UI Notification leave-balance-reminder added for Bob WARWOSKY of MONSTER Inc"
 ]
-TODO : convert in JSON ?
+
 ```
-exception response example :
+* Exception response example :
 ```
 {
     "statusCode": 400,
@@ -50,18 +50,51 @@ The validation process is set in main.ts using a ValidationPipe as global pipe.
 
 ``` http:\\localhost:3000\notifications\10 ```
 
-parameter : userId:string
+* Parameter : userId:string
 
+* Response example : 
+```
+[ 
+    {
+        "_id": "6145842e25004eb947984bb6",
+        "userId": "10",
+        "type": "leave-balance-reminder",
+        "content": "Please check your leave balance before end of the year",
+        "__v": 0
+    },
+    {
+        "_id": "6146ee78634179d861c8f82d",
+        "userId": "10",
+        "type": "happy-birthday",
+        "content": "Happy birthday Bart !",
+        "__v": 0
+    }
+]
+```
 
+### NotificationService
+This service must be the only one usedby the controller. It controls the logic of the services
 
-### IDAOService
-* **find_all_notification_type()** : returns string[]
-* **get_company_by_id(company_id)** : returns a company object (Interface or ORM or DTO or Schema ?)
-* **get_user_by_id(user_id)** : returns a user object
+* Constructor (dependencies)
+  * Company-data service
+  * Notification-data service
+* Methods
 
-NOTE : try to call the database efficiently : 
-* use cache ? (maybe not necessary with MongoDB ?)
-* the IDAOService or a filter method in the NotificationService should only return users that has subscribed to a specific channel
+**send_notification(notif: CreateNotificationDto): string[]**
+
+1. Retrieve the company data accessing the company-data DAO service
+2. According to the type of notification, instanciates the right SenderProcessor implementation
+3. run the SenderProcessor only method : run_event
+
+**get_notifications_for_user(userId: string ): Promise<NotificationData[]**
+
+1. Retrieve a list of notifications from MongoDB for the userId
+
+### EventProcessor service
+This contains all the processors that can be instanciated according to notification type.
+* **PayReadyEventProcessor **: instanciate and run the Email Strategy for all users that are subscribed to the email channel or those who belong to a company that subscribed email channel
+* **EndOfYearEventProcessor**: instanciate and run the UI Notification Strategy with the same user conditions
+* **BirthdayEventProcessor**: instanciate and run both Email and UI Notification Strategy with the same user conditions
 
 
 ### INotificationService
@@ -78,14 +111,8 @@ method send(notification_type) (may need to add recipient in the parameter)
 has a constructor that inject a INotificationSender as the "sender"
 the send method simply call this.sender.send()
 
-#### NotificationService 
-implementation that call the senderClass and pass the right sender according to the context
 
-Example : 
-`case UINotification:
-       sender = new SenderClass(new UINotificationSender)
-       sender.send()
-`
+
 
 ### Models
 **Company**
@@ -106,5 +133,5 @@ Example :
 * ...
 * subscribed_notification_types : NotificationTypeEnum [ ]
 
-Suggested improvment : changing NotificationTypeEnum by a NotificationType that has a list of Channels (UI, Email, Whatapps etc...)
-So the relationship between NotificationType and channel wouldn't be programmatic (parametrized in the DB instead)
+### How to add new NotificationType and/or Channels
+
