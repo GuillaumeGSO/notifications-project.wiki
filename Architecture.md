@@ -92,10 +92,12 @@ This service must be the only one usedby the controller. It controls the logic o
 
 ### EventProcessor service
 This contains all the processors that can be instanciated according to notification type.
-* **PayReadyEventProcessor **: instanciate and run the Email Strategy for all users that are subscribed to the email channel or those who belong to a company that subscribed email channel
+* **PayReadyEventProcessor**: instanciate and run the Email Strategy for all users that are subscribed to the email channel or those who belong to a company that subscribed email channel
 * **EndOfYearEventProcessor**: instanciate and run the UI Notification Strategy with the same user conditions
 * **BirthdayEventProcessor**: instanciate and run both Email and UI Notification Strategy with the same user conditions
 
+
+***
 
 ### INotificationService
 This service implements a strategy pattern to address the right channel according to the notification type
