@@ -1,25 +1,58 @@
-# (WIP)
+# (WIP) This training project is a backend based on NestJS, Typegoose
 
-### Layers
-**Controller**
-POST send-notification     GET get-ui-notifications
+It has 3 main modules:
 
-**Services**
-INotificationService
+* **company-data** module : simulates the company database with mocked data (stubs)
+* **notification-data** module take care of the MongoDB connection (for now, it uses a MongoDB Atlas) but can be easyly replace by a local instance hosted in a docker container.
+* **notifications** : the main module that contains controllers and services
 
-**DAO**
-Mocked Company / User DB     MongoDB UI Notifications
+**company-data** and **notification-data** are both used by the service layer of the **notification **module
 
-### Controller
-**POST send-notification**
-payload exemple : { company_id : "123", user_id : "1", notification_type : "leave_balance_reminder"}
-notification types allowed : "leave-balance-reminder", "monthly-payslip", "happy_birthday" --> find notification_type in the database
-call the INotificationSender.send() service with the all the parameters
-Exceptions : ?
+
+## Controller
+The controller only calls the notification module's service layer (NotificationService)
+
+**POST send-notification usage**
+payload exemple : 
+```
+{ 
+   companyId : "123", 
+   userId : "1", 
+   notificationType : "leave-balance-reminder"
+}
+```
+normal response example : 
+```
+[
+    "New UI Notification leave-balance-reminder added for Bob WARWOSKY of MONSTER Inc"
+]
+TODO : convert in JSON ?
+```
+exception response example :
+```
+{
+    "statusCode": 400,
+    "message": [
+        "companyId must be a string",
+        "companyId should not be empty"
+    ],
+    "error": "Bad Request"
+}
+```
+The createNotificationDto object contains class-validator decorators for validations :
+* companyId is a mandatory string
+* userId is a mandatory string
+* notificationType is a mandatory string
+* notificationType values allowed : "leave-balance-reminder", "monthly-payslip", "happy-birthday"
+The validation process is set in main.ts using a ValidationPipe as global pipe.
 
 **GET get-ui-notifications**
-parameter : user-id:string
-call the IDaoService.getUINotification(user-id) and returns a list of type UI-Notification
+
+``` http:\\localhost:3000\notifications\10 ```
+
+parameter : userId:string
+
+
 
 ### IDAOService
 * **find_all_notification_type()** : returns string[]
